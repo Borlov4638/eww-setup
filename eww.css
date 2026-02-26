@@ -1,0 +1,55 @@
+@import "/home/karakul/.cache/wal/colors-waybar.css";
+* {
+  all: unset;
+}
+
+.sticky-note {
+  background: transparent;
+  padding: 15px;
+  font-family: monospace;
+  color: @foreground;
+}
+
+.sticky-input {
+  padding: 8px;
+  border-radius: 24px;
+  margin-bottom: 10px;
+  border-bottom: 2px solid @color2;
+  font-family: "Attack Type", "Attack Type Bold", sans-serif;
+  font-size: 16px;
+}
+
+.task-text-completed,
+.task-text {
+  padding: 5px;
+  color: @foreground;
+  font-family: "Attack Type", "Attack Type Bold", sans-serif;
+  font-size: 16px;
+}
+
+.task-text-completed {
+  text-decoration: line-through;
+}
+
+.invisible-task {
+  color: transparent;
+}
+
+.task-box {
+  background: rgba(0, 0, 0, 0.01);
+  border-radius: 10px;
+  min-width: 0; /* ключевой фикс для GTK */
+}
+
+.delete-button {
+  margin-left: 5px;
+  margin-right: 10px;
+}
+
+/* GTK checkbox widget */
+check {
+  border: 1px solid @foreground;
+  border-radius: 10px;
+  margin-left: 5px;
+  margin-right: 5px;
+}

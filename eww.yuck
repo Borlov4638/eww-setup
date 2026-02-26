@@ -1,0 +1,63 @@
+(defwindow sticky
+  :monitor 0
+  :transparent true
+  :wexpand false
+  :hexpand true
+  :geometry (geometry
+    :x "3%"
+    :y "5%"
+    :width "25%"
+    :height "100%"
+    )
+  :layer "background"
+  :stacking "bg"
+  :focusable "ondemand"
+  (box :orientation "vertical"
+       :class "sticky-note"
+       :space-evenly false
+
+      (input :id "task-input"
+              :value task_input_value
+              :onaccept "~/.config/eww/scripts/add-task.sh add '{}'"
+              :class "sticky-input")
+       
+      (for task in tasks_json
+        (box :orientation "horizontal"
+              :spacing 10
+              :space-evenly false
+              :class "task-box"
+              (button
+                      :onclick "~/.config/eww/scripts/add-task.sh toggle ${task.id}"
+                      (label
+                            :text {task.text}
+                            :wrap true
+                            :width 200
+                            :xalign 0
+                            :wrap-mode "wordchar"
+                            :halign "start" 
+                            :class {
+                              (task.done ? "task-text-completed" : "task-text")
+                              + (task.isVisible ? "" : " invisible-task")
+                            }
+                      )
+              )
+              (box :hexpand true)
+              (button
+                      :onclick "~/.config/eww/scripts/toggle-visibility.sh ${task.id}"
+                      (label :text {task.isVisible ? "𓁹" : "︶"})
+              )
+              (button :class "delete-button"
+                      :onclick "~/.config/eww/scripts/delete-task.sh ${task.id}" 
+                      (label :text "⟢")
+              )
+        )
+      )
+  )
+)
+
+
+(defvar task_input_value "")
+
+(deflisten tasks_json
+  :initial "[]"
+  `jq -c . ~/.config/eww/data/notes.json`)
